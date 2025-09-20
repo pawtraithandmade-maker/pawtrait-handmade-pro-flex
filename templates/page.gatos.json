@@ -1,0 +1,49 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {}
+    },
+    "steps": {
+      "type": "how-steps",
+      "settings": {},
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "step_title": "Sube tus fotos",
+            "step_text": "1–5 fotos con buena luz."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "step_title": "Aprueba la prueba",
+            "step_text": "Te envío una previsualización."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "step_title": "Pinto y envío",
+            "step_text": "Acrílico/Óleo sobre lienzo."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    "testi": {
+      "type": "testimonials",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "steps",
+    "testi"
+  ]
+}

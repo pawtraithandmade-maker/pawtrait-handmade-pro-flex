@@ -1,0 +1,10 @@
+<section class="container">
+  <div class="banner">
+    <h2 style="margin:0 0 6px">{{ section.settings.title | default: "Sobre mi trabajo" }}</h2>
+    <div>{{ section.settings.content | default: "Pinto a mano cada retrato desde mi estudio. Uso materiales de calidad y envío internacional con seguimiento." }}</div>
+  </div>
+</section>
+{% schema %}{ "name":"Rich Text", "settings":[
+  { "type":"text","id":"title","label":"Título" },
+  { "type":"richtext","id":"content","label":"Contenido" }
+]}{% endschema %}

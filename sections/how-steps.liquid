@@ -1,0 +1,16 @@
+<section class="container">
+  <h2 style="margin:12px 0">{{ section.settings.title | default: "Cómo funciona" }}</h2>
+  <div class="grid">
+    {% for block in section.blocks %}
+      <div class="card">
+        <h3 style="margin:.2em 0">{{ block.settings.step_title | default: "Paso" }}</h3>
+        <p style="opacity:.9">{{ block.settings.step_text | default: "Descripción breve del paso." }}</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% schema %}{ "name":"How Steps", "settings":[{ "type":"text","id":"title","label":"Título"}],
+"blocks":[{ "type":"step","name":"Paso","settings":[
+  { "type":"text","id":"step_title","label":"Título de paso" },
+  { "type":"text","id":"step_text","label":"Texto" }
+]}], "max_blocks": 6 }{% endschema %}

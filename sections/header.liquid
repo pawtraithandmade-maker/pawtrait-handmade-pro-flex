@@ -1,0 +1,16 @@
+<header class="header">
+  <div class="container header__wrap">
+    <div class="header__brand"><a href="{{ routes.root_url }}">{{ shop.name }}</a></div>
+    <nav class="header__nav">
+      {% assign menu = section.settings.menu %}
+      {% if menu != blank and linklists[menu] %}
+        {% for link in linklists[menu].links %}<a href="{{ link.url }}">{{ link.title }}</a>{% endfor %}
+      {% else %}
+        <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
+        <a href="/collections/all">{{ 'general.catalog' | t }}</a>
+        <a href="/pages/contact">{{ 'general.contact' | t }}</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+{% schema %}{ "name":"Header", "settings":[{ "type":"link_list","id":"menu","label":"Menú principal"}]}{% endschema %}

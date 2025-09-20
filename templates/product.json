@@ -1,0 +1,67 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {},
+      "blocks": {
+        "b1": {
+          "type": "title",
+          "settings": {}
+        },
+        "b2": {
+          "type": "price",
+          "settings": {}
+        },
+        "b3": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "b4": {
+          "type": "qty",
+          "settings": {}
+        },
+        "b5": {
+          "type": "uploader",
+          "settings": {}
+        },
+        "b6": {
+          "type": "eta",
+          "settings": {}
+        },
+        "b7": {
+          "type": "deposit",
+          "settings": {}
+        },
+        "b8": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "b9": {
+          "type": "description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9"
+      ]
+    },
+    "recs": {
+      "type": "prod-recs",
+      "settings": {
+        "title": "Recomendados"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "recs"
+  ]
+}

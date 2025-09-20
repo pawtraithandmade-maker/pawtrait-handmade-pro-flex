@@ -1,0 +1,44 @@
+<div class="banner">
+  <div style="display:flex;flex-wrap:wrap;gap:12px">
+    <div><strong>{{ 'uploader.technique' | t }}</strong><br>
+      <label><input type="radio" name="properties[medium]" value="Acrílico" checked> {{ 'uploader.acrylic' | t }}</label>
+      <label><input type="radio" name="properties[medium]" value="Óleo"> {{ 'uploader.oil' | t }}</label>
+    </div>
+    <div><strong>{{ 'uploader.size' | t }}</strong><br>
+      <select name="properties[canvas_size]" required><option>30×40</option><option>40×50</option><option>50×70</option></select>
+    </div>
+  </div>
+  <div style="margin-top:8px">
+    <label for="pet_photos">{{ 'uploader.upload_label' | t }}</label>
+    <input id="pet_photos" type="file" accept="image/*" multiple />
+    {% for i in (1..5) %}<input type="hidden" name="properties[photo_url_{{ i }}]" id="photo_url_{{ i }}" />{% endfor %}
+    <div id="pp_gallery" class="grid"></div>
+    <small id="pp_hint">{{ 'uploader.hint' | t }}</small>
+  </div>
+</div>
+<script>
+(function(){
+  var input=document.getElementById('pet_photos'), gal=document.getElementById('pp_gallery'), hint=document.getElementById('pp_hint');
+  if(!input||!gal){return;}
+  var cloud='{{ settings.cloudinary_cloud_name | default: "YOUR_CLOUD_NAME" }}';
+  var preset='{{ settings.cloudinary_unsigned_preset | default: "UNSIGNED_PRESET" }}';
+  input.addEventListener('change', function(){
+    var files = Array.prototype.slice.call(input.files||[],0).slice(0,5);
+    if(!files.length){return;} gal.innerHTML=''; var i=1;
+    function up(idx){
+      if(idx>=files.length){hint.textContent='{{ "uploader.ok" | t }}'; return;}
+      var f=files[idx]; if(f.size>25*1024*1024){hint.textContent='{{ "uploader.too_big" | t }}'; return;}
+      var fd=new FormData(); fd.append('file',f); fd.append('upload_preset',preset);
+      fetch('https://api.cloudinary.com/v1_1/'+cloud+'/image/upload',{method:'POST',body:fd})
+        .then(function(r){return r.json();})
+        .then(function(j){
+          if(!j.secure_url) throw new Error('upload');
+          var hid=document.getElementById('photo_url_'+i); if(hid) hid.value=j.secure_url;
+          var img=document.createElement('img'); img.src=j.secure_url; img.loading='lazy'; img.style.maxWidth='180px'; img.style.borderRadius='8px'; gal.appendChild(img);
+          try{ if(window.fbq) fbq('trackCustom','PhotoUploaded',{count:i}); }catch(e){}
+          i++; up(idx+1);
+        }).catch(function(){hint.textContent='{{ "uploader.fail" | t }}';});
+    } up(0);
+  });
+})();
+</script>

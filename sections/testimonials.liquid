@@ -1,0 +1,18 @@
+<section class="container">
+  <h2 style="margin:12px 0">{{ section.settings.title | default: "Testimonios" }}</h2>
+  <div class="grid">
+    {% for block in section.blocks %}
+      <figure class="card">
+        {% if block.settings.image != blank %}<img src="{{ block.settings.image | image_url: width: 700 }}" alt="Testimonio">{% endif %}
+        <blockquote style="font-style:italic">“{{ block.settings.quote | default: "Excelente trabajo." }}”</blockquote>
+        <figcaption style="opacity:.9">— {{ block.settings.name | default: "Cliente verificado" }}</figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+</section>
+{% schema %}{ "name":"Testimonials", "settings":[{ "type":"text","id":"title","label":"Título"}],
+"blocks":[{ "type":"item","name":"Testimonio","settings":[
+  { "type":"image_picker","id":"image","label":"Imagen" },
+  { "type":"text","id":"quote","label":"Cita" },
+  { "type":"text","id":"name","label":"Nombre" }
+]}], "max_blocks": 9 }{% endschema %}

@@ -1,0 +1,19 @@
+<section class="container">
+  <h2 style="margin:12px 0">{{ section.settings.title | default: "Te puede interesar" }}</h2>
+  {% assign coll = section.settings.collection %}
+  {% if coll != blank and collections[coll] and collections[coll].products_count > 0 %}
+    <div class="grid">
+      {% for product in collections[coll].products limit: 8 %}
+        <a class="card" href="{{ product.url }}">
+          {% if product.featured_image %}<img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}">{% endif %}
+          <h3>{{ product.title }}</h3>
+          <p style="opacity:.9">{% if product.price_varies %}{{ 'product.from' | t }} {{ product.price_min | money }}{% else %}{{ product.price | money }}{% endif %}</p>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}<p>{{ 'collection.empty' | t }}</p>{% endif %}
+</section>
+{% schema %}{ "name":"Prod Recs", "settings":[
+  { "type":"text","id":"title","label":"Título","default":"Te puede interesar" },
+  { "type":"collection","id":"collection","label":"Colección" }
+]}{% endschema %}

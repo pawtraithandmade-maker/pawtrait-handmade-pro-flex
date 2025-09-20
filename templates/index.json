@@ -1,0 +1,36 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {}
+    },
+    "feat_dogs": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Perros",
+        "collection": "perros",
+        "limit": 8
+      }
+    },
+    "feat_cats": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Gatos",
+        "collection": "gatos",
+        "limit": 8
+      }
+    },
+    "about": {
+      "type": "rich-text",
+      "settings": {
+        "title": "Sobre mi trabajo"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "feat_dogs",
+    "feat_cats",
+    "about"
+  ]
+}

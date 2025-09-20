@@ -1,0 +1,41 @@
+/* Basics */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial,sans-serif;color:#111;background:#fff;line-height:1.45}
+a{text-decoration:none;color:inherit}
+.container{max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* Header/Footer */
+.header{border-bottom:1px solid #eee;background:#fff}
+.header__wrap{display:flex;align-items:center;gap:16px;min-height:60px}
+.header__brand a{font-weight:700}
+.header__nav{margin-left:auto;display:flex;gap:12px;flex-wrap:wrap}
+.footer{border-top:1px solid #eee;margin-top:28px;background:#fafafa}
+.footer__wrap{min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+/* Hero */
+.hero{min-height:50vh;display:flex;align-items:flex-end;background-size:cover;background-position:center}
+.hero__card{max-width:960px;margin:24px auto;padding:16px;background:rgba(255,255,255,.9);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.hero__title{font-size:32px;margin:0 0 6px}
+@media(min-width:768px){.hero__title{font-size:52px}}
+.hero__sub{opacity:.9;margin:4px 0 10px}
+.btn{display:inline-block;padding:12px 18px;border-radius:999px;border:1px solid #222;background:#111;color:#fff}
+
+/* Cards/Grid */
+.grid{display:flex;flex-wrap:wrap;gap:16px}
+.card{flex:1 1 240px;background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.06);padding:10px;color:inherit}
+.card img{width:100%;border-radius:10px}
+
+/* Product */
+.product{max-width:1120px;margin:0 auto;padding:0 16px;display:flex;gap:20px;flex-wrap:wrap}
+.product__media{flex:1 1 420px}
+.product__media img{width:100%;border-radius:12px}
+.product__title{font-size:24px;margin:.2em 0}
+@media(min-width:768px){.product__title{font-size:36px}}
+.price{font-size:20px;margin:.2em 0 .8em}
+
+/* Collection Filters */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #222;background:#fff;border-radius:999px;padding:6px 10px;font-size:14px;cursor:pointer}
+.chip.is-active{background:#111;color:#fff}
+.banner{background:#f8f8f8;border:1px solid #eee;border-radius:16px;padding:16px;margin:12px 0}

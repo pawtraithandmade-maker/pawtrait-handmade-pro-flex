@@ -1,0 +1,14 @@
+<section class="hero" style="background-image:url('{% if section.settings.image != blank %}{{ section.settings.image | image_url: width: 1920 }}{% else %}{{ 'hero_home.webp' | asset_url }}{% endif %}')">
+  <div class="hero__card container">
+    <h1 class="hero__title">{{ section.settings.title | default: "Retratos artesanales de tu mascota" }}</h1>
+    <p class="hero__sub">{{ section.settings.subtitle | default: "Previsualización incluida · Acrílico u óleo · Envío internacional" }}</p>
+    {% if section.settings.cta_label != blank %}<a class="btn" href="{{ section.settings.cta_url | default: '/products' }}">{{ section.settings.cta_label }}</a>{% endif %}
+  </div>
+</section>
+{% schema %}{ "name":"Hero Banner", "settings":[
+  { "type":"image_picker","id":"image","label":"Imagen" },
+  { "type":"text","id":"title","label":"Título" },
+  { "type":"text","id":"subtitle","label":"Subtítulo" },
+  { "type":"text","id":"cta_label","label":"Texto CTA","default":"Encargar" },
+  { "type":"url","id":"cta_url","label":"Enlace CTA" }
+]}{% endschema %}

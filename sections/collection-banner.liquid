@@ -1,0 +1,7 @@
+<section class="container">
+  <div class="banner">
+    <h1 style="margin:.2em 0">{{ section.settings.title | default: collection.title }}</h1>
+    {% if collection.description != blank %}<div style="opacity:.9">{{ collection.description }}</div>{% endif %}
+  </div>
+</section>
+{% schema %}{ "name":"Coll Banner", "settings":[{ "type":"text","id":"title","label":"Título" }]}{% endschema %}

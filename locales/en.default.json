@@ -1,0 +1,38 @@
+{
+  "general": {
+    "home": "Home",
+    "catalog": "Catalog",
+    "contact": "Contact",
+    "refunds": "Returns",
+    "shipping": "Shipping"
+  },
+  "eta": {
+    "title": "Estimated date",
+    "iberia": "Iberia",
+    "intl": "International"
+  },
+  "product": {
+    "from": "From",
+    "add_to_cart": "Add to cart",
+    "sold_out": "Sold out",
+    "deposit_note": "Pay 20% now. After approving the proof, pay the remaining 80%."
+  },
+  "uploader": {
+    "technique": "Technique",
+    "acrylic": "Acrylic",
+    "oil": "Oil",
+    "size": "Size",
+    "upload_label": "Upload photos (up to 5)",
+    "hint": "Natural light, front view, high resolution.",
+    "too_big": "File too large (>25MB)",
+    "fail": "Upload failed",
+    "ok": "Photos uploaded ✔"
+  },
+  "filters": {
+    "technique": "Technique",
+    "size": "Size"
+  },
+  "collection": {
+    "empty": "No products in this collection yet."
+  }
+}

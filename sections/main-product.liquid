@@ -1,0 +1,58 @@
+<section class="product">
+  <div class="product__media">
+    {% if product.featured_image %}
+      <img src="{{ product.featured_image | image_url: width: 1200 }}" alt="{{ product.title | escape }}">
+    {% else %}
+      <img src="{{ 'product_main.webp' | asset_url }}" alt="{{ product.title | escape }}">
+    {% endif %}
+  </div>
+  <div>
+    {% for block in section.blocks %}
+      {% case block.type %}
+        {% when 'title' %}
+          <h1 class="product__title">{{ product.title }}</h1>
+        {% when 'price' %}
+          <div class="price">{% if product.price_varies %}{{ 'product.from' | t }} {{ product.price_min | money }}{% else %}{{ product.price | money }}{% endif %}</div>
+        {% when 'variant_picker' %}
+          <div style="margin:.5rem 0 1rem">
+            {% if product.has_only_default_variant == false %}
+              {% for option in product.options_with_values %}
+                <label>{{ option.name }}</label>
+                <select name="options[{{ option.name | escape }}]">
+                  {% for v in option.values %}<option {% if option.selected_value == v %}selected{% endif %}>{{ v }}</option>{% endfor %}
+                </select>
+              {% endfor %}
+            {% endif %}
+          </div>
+        {% when 'qty' %}
+          <div><label>Cantidad</label><input name="quantity" type="number" min="1" value="1"></div>
+        {% when 'buy_buttons' %}
+          <form method="post" action="/cart/add"><input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+            <button type="submit" class="btn" {% unless product.available %}disabled{% endunless %}>
+              {% if product.available %}{{ 'product.add_to_cart' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}
+            </button>
+          </form>
+        {% when 'uploader' %}
+          {% render 'uploader-cloudinary-multi' %}
+        {% when 'eta' %}
+          {% render 'delivery-estimator' %}
+        {% when 'deposit' %}
+          {% render 'deposit-note' %}
+        {% when 'description' %}
+          <div class="product__desc" style="margin-top:1rem">{{ product.description }}</div>
+      {% endcase %}
+    {% endfor %}
+  </div>
+</section>
+{% schema %}{ "name":"Main Product", "settings": [], "blocks":[
+  { "type":"title","name":"Título","settings":[] },
+  { "type":"price","name":"Precio","settings":[] },
+  { "type":"variant_picker","name":"Variantes","settings":[] },
+  { "type":"qty","name":"Cantidad","settings":[] },
+  { "type":"buy_buttons","name":"Comprar","settings":[] },
+  { "type":"uploader","name":"Uploader","settings":[] },
+  { "type":"eta","name":"ETA","settings":[] },
+  { "type":"deposit","name":"Depósito","settings":[] },
+  { "type":"description","name":"Descripción","settings":[] }
+],
+"max_blocks": 12 }{% endschema %}

@@ -1,0 +1,14 @@
+<div class="banner">
+  <strong>{{ 'eta.title' | t }}</strong> · <span id="eta_ib"></span> {{ 'eta.iberia' | t }} · <span id="eta_intl"></span> {{ 'eta.intl' | t }}
+</div>
+<script>
+(function(){
+  var t=new Date();
+  function add(d){var r=new Date(t); r.setDate(r.getDate()+d); return r;}
+  function fmt(d){try{return d.toLocaleDateString(undefined,{day:'2-digit',month:'short'});}catch(e){return d.getDate()+"/"+(d.getMonth()+1);}}
+  var prodMin=5, prodMax=10, shipIB=[2,3], shipINT=[7,14];
+  var ib=document.getElementById('eta_ib'), intl=document.getElementById('eta_intl');
+  if(ib) ib.textContent = fmt(add(prodMin+shipIB[0])) + " – " + fmt(add(prodMax+shipIB[1]));
+  if(intl) intl.textContent = fmt(add(prodMin+shipINT[0])) + " – " + fmt(add(prodMax+shipINT[1]));
+})();
+</script>

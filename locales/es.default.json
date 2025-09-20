@@ -1,0 +1,38 @@
+{
+  "general": {
+    "home": "Inicio",
+    "catalog": "Catálogo",
+    "contact": "Contacto",
+    "refunds": "Devoluciones",
+    "shipping": "Envíos"
+  },
+  "eta": {
+    "title": "Fecha estimada",
+    "iberia": "Iberia",
+    "intl": "Internacional"
+  },
+  "product": {
+    "from": "Desde",
+    "add_to_cart": "Añadir al carrito",
+    "sold_out": "Agotado",
+    "deposit_note": "Solo pagas el 20% ahora. Tras aprobar la prueba digital, abonas el 80% restante."
+  },
+  "uploader": {
+    "technique": "Técnica",
+    "acrylic": "Acrílico",
+    "oil": "Óleo",
+    "size": "Tamaño",
+    "upload_label": "Sube fotos (hasta 5)",
+    "hint": "Luz natural, de frente, alta resolución.",
+    "too_big": "Archivo demasiado grande (>25MB)",
+    "fail": "Fallo subiendo imagen",
+    "ok": "Fotos subidas ✔"
+  },
+  "filters": {
+    "technique": "Técnica",
+    "size": "Tamaño"
+  },
+  "collection": {
+    "empty": "No hay productos en esta colección aún."
+  }
+}

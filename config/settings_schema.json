@@ -1,0 +1,30 @@
+[
+  {
+    "name": "General",
+    "settings": [
+      {
+        "type": "text",
+        "id": "brand_color",
+        "label": "Color de marca (hex)",
+        "default": "#111111"
+      }
+    ]
+  },
+  {
+    "name": "Cloudinary",
+    "settings": [
+      {
+        "type": "text",
+        "id": "cloudinary_cloud_name",
+        "label": "Cloud name",
+        "default": "YOUR_CLOUD_NAME"
+      },
+      {
+        "type": "text",
+        "id": "cloudinary_unsigned_preset",
+        "label": "Unsigned upload preset",
+        "default": "UNSIGNED_PRESET"
+      }
+    ]
+  }
+]
